@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="theme-color" content="#0f3fa8">
+<title>Para Javi</title>
+<link rel="icon" href="assets/flores/girasol-1.webp" type="image/webp">
+<link rel="preload" href="assets/fuentes/caprasimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="js/pagina.js"></script>
+</head>
+<body class="cerrado">
+<div class="cielo" aria-hidden="true"><i data-c="ramo"></i><i data-c="canciones"></i><i data-c="nosotros"></i><i data-c="carta"><canvas id="estrellas"></canvas></i><i data-c="jardin"></i></div>
+
+<div class="sobre-escena" id="intro">
+  <button class="sobre" id="sobre" aria-label="Abrir el sobre para Javi">
+    <span class="sobre-cuerpo">
+      <span class="s-fondo"></span><span class="s-solapa"></span>
+      <svg class="s-frente" viewBox="0 0 320 210" aria-hidden="true"><path d="M0 14 148 122q12 9 24 0L320 14v184q0 12-12 12H12q-12 0-12-12z" fill="#d11a33"/><path d="M4 207 134 112M316 207 186 112" stroke="#8f0c22" stroke-width="1.5" fill="none" opacity=".6"/></svg>
+      <span class="s-nombre">Para Javi</span>
+      <img class="s-sello" src="assets/flores/girasol-1.webp" alt="" width="110" height="110">
+    </span>
+  </button>
+  <p class="sobre-pista">Toca el girasol para abrirlo</p>
+</div>
+<canvas id="lluvia" aria-hidden="true"></canvas>
+
+<main id="todo" inert>
+  <section id="ramo" class="ramo">
+    <h1>Javi</h1>
+    <div class="lienzo" id="lienzo-ramo" role="img" aria-label="Un ramo de girasoles, rosas y tulipanes que gira"></div>
+    <p class="ramo-texto">Este ramo no se marchita. <span>Gíralo con el dedo.</span></p>
+  </section>
+
+  <section id="canciones" class="canciones">
+    <div class="petalos" aria-hidden="true"></div>
+    <h2>Tres canciones para ti</h2>
+    <div class="equipo">
+      <div class="casete-caja">
+        <svg class="casete" id="casete" viewBox="0 0 400 256" role="img" aria-label="Casete con las canciones de Javi">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d6be0"/><stop offset="1" stop-color="#123f9f"/></linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ffb81c"/></linearGradient>
+            <clipPath id="ventana"><rect x="92" y="98" width="216" height="72" rx="36"/></clipPath>
+          </defs>
+          <rect x="2" y="2" width="396" height="252" rx="20" fill="url(#g1)"/>
+          <rect x="3" y="3" width="394" height="250" rx="19" fill="none" stroke="#8fb6ff" stroke-opacity=".55" stroke-width="1.5"/>
+          <path d="M30 34q0-12 12-12h316q12 0 12 12v134q0 12-12 12H42q-12 0-12-12z" fill="url(#g2)"/>
+          <path d="M30 150h340v18q0 12-12 12H42q-12 0-12-12z" fill="#d11a33"/>
+          <path d="M50 58h300M50 82h300" stroke="#b06a00" stroke-width="1" opacity=".55"/>
+          <text id="c-titulo" x="54" y="52" class="c-mano">Para Javi</text>
+          <text id="c-artista" x="54" y="77" class="c-mano c-chica">lado A y lado B: tú</text>
+          <rect x="84" y="90" width="232" height="88" rx="44" fill="#0c2c74"/>
+          <g clip-path="url(#ventana)">
+            <rect x="92" y="98" width="216" height="72" fill="#081d50"/>
+            <circle id="cinta-a" cx="134" cy="134" r="58" fill="#3b1b16"/><circle id="cinta-b" cx="266" cy="134" r="34" fill="#3b1b16"/>
+          </g>
+          <g class="carrete" style="transform-origin:134px 134px"><image href="assets/flores/girasol-1.webp" x="100" y="100" width="68" height="68"/></g>
+          <g class="carrete" style="transform-origin:266px 134px"><image href="assets/flores/rosa-1.webp" x="236" y="104" width="60" height="60"/></g>
+          <path d="M92 254 104 206q2-8 10-8h172q8 0 10 8l12 48z" fill="#0f3688" stroke="#8fb6ff" stroke-opacity=".4"/>
+          <g fill="#061a49"><circle cx="138" cy="230" r="8"/><circle cx="262" cy="230" r="8"/><rect x="170" y="222" width="14" height="14" rx="3"/><rect x="216" y="222" width="14" height="14" rx="3"/></g>
+          <g fill="#c9dcff"><circle cx="18" cy="18" r="5"/><circle cx="382" cy="18" r="5"/><circle cx="18" cy="238" r="5"/><circle cx="382" cy="238" r="5"/></g>
+          <g stroke="#123f9f" stroke-width="1.6"><path d="m15 15 6 6M379 21l6-6M15 241l6-6M379 235l6 6"/></g>
+        </svg>
+      </div>
+      <ol class="lista" id="lista"></ol>
+      <div class="pantalla"><div id="video"></div></div>
+    </div>
+    <p class="aviso" id="aviso" role="status"></p>
+  </section>
+
+  <section id="nosotros" class="nosotros">
+    <h2>Nosotros</h2>
+    <div class="enredadera" id="enredadera"><svg aria-hidden="true"><path class="tallo-s"/><path class="tallo"/></svg></div>
+  </section>
+
+  <section id="carta" class="carta">
+    <article class="papel" id="papel"></article>
+  </section>
+
+  <section id="jardin" class="jardin">
+    <div class="jardin-texto"><h2>Planta tus flores</h2><p id="cuenta">Toca el pasto. Los girasoles te siguen a ti.</p></div>
+    <div class="lienzo" id="lienzo-jardin" role="img" aria-label="Un campo de flores frente a las montañas"></div>
+  </section>
+</main>
+
+<div class="mini" id="mini" hidden><img alt="" width="34" height="34"><span></span><button aria-label="Pausar"></button></div>
+</body>
+</html>
