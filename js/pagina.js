@@ -29,7 +29,7 @@ function trazar() {
     b.style.bottom = pie - b.offsetWidth * .16 + 'px'; $('figcaption', f).style.setProperty('--hueco', t * .72 + 8 + 'px');
     f._n = [der ? f.offsetLeft + t * .16 : f.offsetLeft + f.offsetWidth - t * .16, f.offsetTop + f.offsetHeight - pie - t * .12];
   });
-  let d = `M${W / 2} -30`, p = [W / 2, -30];
+  const x0 = W * (W < 900 ? .5 : .56); let d = `M${x0} -30`, p = [x0, -30]; // en pantallas anchas nace fuera del borde de la primera foto
   for (const f of figs) { const n = f._n, k = (n[1] - p[1]) * .5; d += ` C${p[0]} ${p[1] + k} ${n[0]} ${n[1] - k} ${n[0]} ${n[1]}`; p = n; }
   caminos.forEach(c => { c.setAttribute('d', d); c.setAttribute('pathLength', 1); });
 }
@@ -62,11 +62,11 @@ function alDesplazar() {
   const v = $('.vasta'), q = v.getBoundingClientRect(); if (!quieto && q.bottom > 0 && q.top < H) $('img', v).style.setProperty('--par', ((q.top + q.height / 2 - H / 2) / H * -7).toFixed(2) + '%');
 }
 addEventListener('scroll', () => pedido ||= requestAnimationFrame(alDesplazar), { passive: true });
-addEventListener('resize', alDesplazar);
+addEventListener('resize', () => { alDesplazar(); if (cielo.width !== cielo.clientWidth || cielo.height !== cielo.clientHeight) estrellas(); });
 
 const cielo = $('#estrellas');
 function estrellas() {
-  const g = cielo.getContext('2d'), w = cielo.width = innerWidth, h = cielo.height = innerHeight;
+  const g = cielo.getContext('2d'), w = cielo.width = cielo.clientWidth, h = cielo.height = cielo.clientHeight;
   for (let i = 0; i < w * h / 3800; i++) { const m = Math.random(); g.globalAlpha = .25 + m * .75; g.fillStyle = m > .9 ? '#ffe2a0' : '#dfe8ff'; g.beginPath(); g.arc(Math.random() * w, Math.random() * h, .4 + m * m * 1.2, 0, 7); g.fill(); }
 }
 estrellas();
@@ -75,7 +75,7 @@ estrellas();
 const TOCA = '<svg class="i-toca" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#ffc72c"/><path d="M17.5 13.6v16.8a1.4 1.4 0 0 0 2.1 1.2l14-8.4a1.4 1.4 0 0 0 0-2.4l-14-8.4a1.4 1.4 0 0 0-2.1 1.2z" fill="#5a1030"/></svg>';
 const PAUSA = '<svg class="i-pausa" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff4dc"/><path d="M15 13h5v18h-5zM24 13h5v18h-5z" fill="#5a1030"/></svg>';
 const seccion = $('#canciones'), lista = $('#lista'), mini = $('#mini'), aviso = $('#aviso'), casete = $('#casete');
-let yt, listo = false, actual = -1, sonando = false, pendiente = -1, aLaVista = true;
+let yt, listo = false, actual = -1, sonando = false, pendiente = -1, aLaVista = true, reloj = 0;
 canciones.forEach((c, i) => {
   const b = el('button', { type: 'button' }); b.innerHTML = `<img src="assets/flores/${c.img}.webp" alt="" width="64" height="64"><span><b></b><small></small></span><span>${TOCA}${PAUSA}</span><em><span></span></em>`;
   $('b', b).textContent = c.titulo; $('small', b).textContent = c.artista; $('em span', b).textContent = c.nota; b.setAttribute('aria-label', `Tocar ${c.titulo}, de ${c.artista}`);
@@ -88,26 +88,27 @@ function cargarYT() {
   if (cargarYT.ya) return; cargarYT.ya = true;
   window.onYouTubeIframeAPIReady = () => {
     yt = new YT.Player('video', { host: 'https://www.youtube-nocookie.com', videoId: canciones[0].video, playerVars: { playsinline: 1, rel: 0, origin: location.origin },
-      events: { onReady: () => { listo = true; if (pendiente >= 0) { const p = pendiente; pendiente = -1; actual = -1; tocar(p); } }, onStateChange: e => estado(e.data), onError: falla } });
+      events: { onReady: () => { listo = true; clearTimeout(reloj); if (pendiente >= 0) { const p = pendiente; pendiente = -1; actual = -1; tocar(p); } }, onStateChange: e => estado(e.data), onError: () => { if (actual >= 0) falla(); }, onAutoplayBlocked: () => { sonando = false; pintar(); aviso.textContent = 'Toca la canción otra vez para que suene.'; } } });
   };
-  const s = el('script', { src: 'https://www.youtube.com/iframe_api' }); s.onerror = falla; document.head.append(s);
+  const s = el('script', { src: 'https://www.youtube.com/iframe_api' }); s.onerror = () => { cargarYT.ya = false; s.remove(); if (pendiente >= 0) falla(); }; document.head.append(s);
 }
 function falla() {
-  const c = canciones[Math.max(0, actual)]; sonando = false; pintar(); aviso.textContent = 'Esta no quiso sonar aquí. ';
-  aviso.append(el('a', { href: 'https://www.youtube.com/watch?v=' + c.video, target: '_blank', rel: 'noopener', textContent: 'Escúchala en YouTube' }));
+  clearTimeout(reloj); pendiente = -1; const c = canciones[Math.max(0, actual)]; sonando = false; pintar(); aviso.textContent = 'Esta no quiso sonar aquí. ';
+  aviso.append(el('a', { href: 'https://www.youtube.com/watch?v=' + c.video, target: '_blank', rel: 'noopener', textContent: 'Escúchala en YouTube' })); if (!listo) actual = -1; // si YouTube llega tarde, reintentar carga esta canción y no la primera
 }
 function estado(s) {
   if (s === 1) { sonando = true; aviso.textContent = ''; if (actual < 0) elegir(0); } else if (s === 2) sonando = false;
   else if (s === 0) { sonando = false; if (actual < canciones.length - 1) return tocar(actual + 1); }
   pintar();
 }
+function ajustar(t, base) { t.style.fontSize = ''; const w = t.getComputedTextLength(); if (w > 290) t.style.fontSize = base * 290 / w + 'px'; } // que el título quepa en la etiqueta
 function elegir(i) {
-  actual = i; const c = canciones[i]; $('#c-titulo').textContent = c.titulo; $('#c-artista').textContent = c.artista; $('.petalos').style.setProperty('--color', colores[c.flor]);
+  actual = i; const c = canciones[i]; $('#c-titulo').textContent = c.titulo; $('#c-artista').textContent = c.artista; ajustar($('#c-titulo'), 26); ajustar($('#c-artista'), 18); $('.petalos').style.setProperty('--color', colores[c.flor]);
   $$('li', lista).forEach((l, k) => l.classList.toggle('activa', k === i)); $('span', mini).textContent = c.titulo; $('img', mini).src = `assets/flores/${c.img}.webp`;
   casete.classList.remove('cambia'); void casete.getBoundingClientRect(); casete.classList.add('cambia');
 }
 function tocar(i) {
-  if (!listo) { pendiente = i; elegir(i); aviso.textContent = 'Poniendo la cinta…'; cargarYT(); return; }
+  if (!listo) { pendiente = i; elegir(i); aviso.textContent = 'Poniendo la cinta…'; clearTimeout(reloj); reloj = setTimeout(falla, 12000); cargarYT(); return; }
   if (i === actual) return sonando ? yt.pauseVideo() : yt.playVideo();
   elegir(i); yt.loadVideoById(canciones[i].video);
 }
@@ -156,12 +157,13 @@ async function inundar(alCubrir) {
   })(t0); });
   cv.remove();
 }
-function destapar() { $('#intro').remove(); document.body.classList.remove('cerrado'); $('#todo').inert = false; scrollTo(0, 0); alDesplazar(); cargarPronto(); }
+function destapar() { $('#intro').remove(); document.body.classList.remove('cerrado'); $('#todo').inert = false; scrollTo(0, 0); alDesplazar(); cargarPronto(); $('h1').focus({ preventScroll: true }); }
 function cargarPronto() { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { cargarYT(); o.disconnect(); } }, { rootMargin: '120% 0px' }); o.observe(seccion); }
-$('#sobre').onclick = async () => {
-  const s = $('#sobre'); s.disabled = true; $('#intro').classList.add('abriendo');
+const abrir = async () => {
+  const s = $('#sobre'); s.disabled = true; $('#intro').classList.remove('esperando'); $('#intro').classList.add('abriendo');
   if (quieto) { await espera(400); destapar(); return jardin.florecer(); }
   await espera(560);
   await inundar(async () => { destapar(); await Promise.race([jardin.lista, espera(6000)]); setTimeout(jardin.florecer, 450); });
 };
+$('#sobre').onclick = abrir; if ($('#intro').classList.contains('esperando')) abrir();
 if (location.hash === '#jardin' || location.hash === '#ya') { destapar(); jardin.florecer(); $('#lluvia').remove(); if (location.hash === '#jardin') setTimeout(() => $('#jardin').scrollIntoView(), 300); }

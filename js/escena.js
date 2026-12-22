@@ -12,9 +12,10 @@ export function escena({ ramo, campo, quieto, cuenta }) {
 
   /* ramo */
   let giro = -.25, vel = 0, tomado = null;
-  ramo.addEventListener('pointerdown', e => { tomado = { x: e.clientX, id: e.pointerId }; });
+  ramo.addEventListener('pointerdown', e => { if (tomado) return; tomado = { x: e.clientX, id: e.pointerId }; });
   addEventListener('pointermove', e => { if (tomado?.id !== e.pointerId) return; const d = e.clientX - tomado.x; tomado.x = e.clientX; giro += d * .009; vel = d * .009; });
-  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => tomado = null);
+  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (tomado?.id === e.pointerId) tomado = null; });
+  ramo.addEventListener('keydown', e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!s) return; e.preventDefault(); giro += s * .16; });
 
   /* campo */
   const mira = new THREE.Vector3(0, 1.2, 6), blanco = new THREE.Vector3(0, 1.2, 6), rayo = new THREE.Raycaster(), pt = new THREE.Vector2(); let ultimo = -9e9, plantadas = 0;
@@ -32,6 +33,9 @@ export function escena({ ramo, campo, quieto, cuenta }) {
   }
   const decir = () => cuenta.textContent = plantadas === 1 ? 'Plantaste tu primera flor. Aquí te va a esperar.' : `Has plantado ${plantadas} flores. Aquí te van a esperar.`;
   let turno = 0; const guardadas = (() => { try { return JSON.parse(localStorage.getItem(GUARDA)) || []; } catch { return []; } })();
+  campo.addEventListener('keydown', e => { // con teclado, la flor cae en cualquier parte del pasto
+    if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); if (e.repeat) return; const r = campo.getBoundingClientRect();
+    campo.dispatchEvent(new MouseEvent('click', { clientX: r.left + r.width * (.1 + Math.random() * .8), clientY: r.top + r.height * (.68 + Math.random() * .22) })); });
   campo.addEventListener('click', e => {
     if (!K) return; apuntar(e); const o = rayo.ray; let x, z;
     if (o.direction.y < -.02) { const t = (o.origin.y - .1) / -o.direction.y; x = o.origin.x + o.direction.x * t; z = o.origin.z + o.direction.z * t; } else { z = -5; x = o.origin.x + o.direction.x * (o.origin.z + 5) / -o.direction.z; }
@@ -49,7 +53,7 @@ export function escena({ ramo, campo, quieto, cuenta }) {
     const n = 3400, b = new THREE.BufferGeometry(), pos = [], idx = []; for (let i = 0; i <= 3; i++) { const v = i / 3, w = .02 * (1 - v * .95); pos.push(-w, v, v * v * .35, w, v, v * v * .35); if (i < 3) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); }
     b.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); b.setIndex(idx);
     const pasto = new THREE.InstancedMesh(b, new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: luz, vertexShader: 'uniform float tiempo;varying float v,z,s;void main(){v=position.y;vec4 q=modelMatrix*instanceMatrix*vec4(position,1.);s=fract(sin(dot(q.xz,vec2(12.9,78.2)))*.5+instanceMatrix[3].x*3.1);q.x+=sin(tiempo*1.3+instanceMatrix[3].x*.9+instanceMatrix[3].z)*.07*v*v;q=viewMatrix*q;z=-q.z;gl_Position=projectionMatrix*q;}',
-      fragmentShader: 'varying float v,z,s;uniform vec3 niebla;uniform float nieblaD;void main(){vec3 c=mix(vec3(.03,.10,.03),mix(vec3(.17,.36,.07),vec3(.36,.46,.10),s),v);c=mix(c,niebla,1.-exp(-max(0.,z-6.)*nieblaD));gl_FragColor=vec4(pow(c,vec3(1./2.2)),1.);}' }), n);
+      fragmentShader: 'varying float v,z,s;uniform vec3 niebla;uniform float nieblaD;void main(){vec3 c=mix(vec3(.09,.20,.05),mix(vec3(.17,.36,.07),vec3(.36,.46,.10),s),v);c=mix(c,niebla,1.-exp(-max(0.,z-6.)*nieblaD));gl_FragColor=vec4(pow(c,vec3(1./2.2)),1.);}' }), n);
     const o = new THREE.Object3D(); for (let i = 0; i < n; i++) { const z = 3.2 - Math.pow(R(), .8) * 11, x = (R() - .5) * (9 + (3.2 - z) * 1.6); o.position.set(x, suelo(x, z) - .03, z); o.rotation.y = R() * 6.3; o.scale.set(1 + R(), .22 + R() * .34, 1); o.updateMatrix(); pasto.setMatrixAt(i, o.matrix); }
     pasto.frustumCulled = false; E2.add(pasto);
     // cumbres al fondo, siluetas inspiradas en la foto de la montaña
@@ -64,7 +68,7 @@ export function escena({ ramo, campo, quieto, cuenta }) {
 
   function medir() {
     if (!activo) return; W = activo.clientWidth; H = activo.clientHeight; render.setSize(W, H, false); const a = W / H;
-    camR.aspect = a; const alto = a > 1.15 ? 6.5 : Math.max(6.5, 3.95 / a); /* encuadre: el ramo cabe a lo ancho */ const d = alto / 2 / Math.tan(14 * Math.PI / 180); camR.position.set(0, .7, d); camR.position.y = a < .8 ? -.05 : .35; camR.lookAt(0, a < .8 ? -.62 : -.5, 0); if (J) J.grupo.position.x = a > 1.15 ? alto * a * .2 : 0; camR.updateProjectionMatrix();
+    camR.aspect = a; const alto = a > 1.15 ? 6.5 : Math.max(9.2, 4.25 / a); /* encuadre: el ramo cabe a lo ancho y entre el nombre y el texto */ const d = alto / 2 / Math.tan(14 * Math.PI / 180); camR.position.set(0, .7, d); camR.position.y = a <= 1.15 ? -.05 : .35; camR.lookAt(0, a <= 1.15 ? -.62 : -.5, 0); if (J) J.grupo.position.x = a > 1.15 ? alto * a * .215 : 0; camR.updateProjectionMatrix();
     camC.aspect = a; camC.position.set(0, 2.05, a < .8 ? 7.4 : 6.2); camC.lookAt(0, a < .8 ? 2.1 : 1.75, -4); camC.updateProjectionMatrix();
   }
   new ResizeObserver(medir).observe(ramo);
@@ -81,7 +85,7 @@ export function escena({ ramo, campo, quieto, cuenta }) {
       J.actualizar(quieto ? 0 : T); render.render(E1, camR);
     } else if (activo === campo && K) {
       luz.nieblaD.value = .035; const vista = campo.getBoundingClientRect().top < innerHeight * .55; if (vista && naceCampo < 0) naceCampo = T;
-      if (ahora - ultimo > 3500) blanco.set(Math.sin(T * .35) * 3.2, 2 + Math.sin(T * .5) * .6, 4);
+      if (ahora - ultimo > 3500 && !quieto) blanco.set(Math.sin(T * .35) * 3.2, 2 + Math.sin(T * .5) * .6, 4);
       mira.lerp(blanco, 1 - Math.pow(.02, dt));
       for (const f of K.flores) {
         const ini = f.t0 || (naceCampo < 0 ? 1e9 : naceCampo + (f.demora || 0)); f.crece = quieto ? 1 : nace((T - ini) / 1.5); f.bloom = quieto ? 1 : nace((T - ini - .75) / 1.7);

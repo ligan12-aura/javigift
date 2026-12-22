@@ -9,6 +9,10 @@
 <link rel="icon" href="assets/flores/girasol-1.webp" type="image/webp">
 <link rel="preload" href="assets/fuentes/caprasimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
+<link rel="modulepreload" href="contenido.js">
+<link rel="modulepreload" href="js/escena.js">
+<link rel="modulepreload" href="js/flores.js">
+<link rel="modulepreload" href="js/vendor/three.module.min.js">
 <script type="module" src="js/pagina.js"></script>
 </head>
 <body class="cerrado">
@@ -25,12 +29,13 @@
   </button>
   <p class="sobre-pista">Toca el girasol para abrirlo</p>
 </div>
+<script>/* si lo toca antes de que cargue el 3D, el toque no se pierde */ document.getElementById('sobre').onclick = function () { document.getElementById('intro').classList.add('esperando'); };</script>
 <canvas id="lluvia" aria-hidden="true"></canvas>
 
 <main id="todo" inert>
   <section id="ramo" class="ramo">
-    <h1>Javi</h1>
-    <div class="lienzo" id="lienzo-ramo" role="img" aria-label="Un ramo de girasoles, rosas y tulipanes que gira"></div>
+    <h1 tabindex="-1">Javi</h1>
+    <div class="lienzo" id="lienzo-ramo" role="img" tabindex="0" aria-label="Un ramo de girasoles, rosas y tulipanes que gira. Usa las flechas izquierda y derecha para girarlo."></div>
     <p class="ramo-texto">Este ramo no se marchita. <span>Gíralo con el dedo.</span></p>
   </section>
 
@@ -81,8 +86,8 @@
   </section>
 
   <section id="jardin" class="jardin">
-    <div class="jardin-texto"><h2>Planta tus flores</h2><p id="cuenta">Toca el pasto. Los girasoles te siguen a ti.</p></div>
-    <div class="lienzo" id="lienzo-jardin" role="img" aria-label="Un campo de flores frente a las montañas"></div>
+    <div class="jardin-texto"><h2>Planta tus flores</h2><p id="cuenta" role="status">Toca el pasto. Los girasoles te siguen a ti.</p></div>
+    <div class="lienzo" id="lienzo-jardin" role="button" tabindex="0" aria-label="Plantar una flor en el campo, frente a las montañas"></div>
   </section>
 </main>
 

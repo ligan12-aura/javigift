@@ -1,6 +1,6 @@
 // ✏️ Todo lo que se lee en la página se edita aquí.
 export const nombre = 'Javi';
-export const firma = '';            // escribe tu nombre entre las comillas y aparecerá al final de la carta
+export const firma = 'Benji';            // escribe tu nombre entre las comillas y aparecerá al final de la carta
 
 export const canciones = [
   { flor: 'rosa',    img: 'rosa-1',    titulo: 'Un amor violento',            artista: 'Los Tres',        video: 'q_NTTy02Og8', nota: 'Una rosa, para cantarla fuerte aunque desafinemos.' },
