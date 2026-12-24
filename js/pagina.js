@@ -47,6 +47,16 @@ new ResizeObserver(trazar).observe(vid);
 
 cupones($('#cuponera'), vales, whatsapp);
 
+/* ---------- atajo a los cupones: salta con un fundido, así las fotos y la carta siguen siendo sorpresa ---------- */
+const atajo = $('#atajo');
+async function irACupones() {
+  const todo = $('#todo'), titulo = $('#cupones h2'), funde = (a, b) => quieto ? null : todo.animate({ opacity: [a, b] }, { duration: 200, easing: 'ease-out', fill: 'both' });
+  const sale = funde(1, 0); if (sale) await espera(200); $('#cupones').scrollIntoView({ behavior: 'instant' }); titulo.tabIndex = -1; titulo.focus({ preventScroll: true });
+  const entra = funde(0, 1); if (entra) await espera(220); sale?.cancel(); entra?.cancel();
+}
+atajo.onclick = irACupones;
+new IntersectionObserver(([e]) => atajo.classList.toggle('oculto', e.isIntersecting), { rootMargin: '-25% 0px' }).observe($('#cupones'));
+
 /* ---------- apariciones y cielo ---------- */
 const ver = (sel, clase, margen) => { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add(clase); o.unobserve(e.target); } }), { rootMargin: margen }); $$(sel).forEach(e => o.observe(e)); };
 ver('.foto', 'abierta', '0px 0px -28% 0px'); ver('.papel', 'leida', '0px 0px -35% 0px');

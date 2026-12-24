@@ -8,12 +8,12 @@
 <title>Para Javi</title>
 <link rel="icon" href="assets/flores/girasol-1.webp" type="image/webp">
 <link rel="preload" href="assets/fuentes/caprasimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=5">
-<link rel="modulepreload" href="contenido.js">
-<link rel="modulepreload" href="js/escena.js">
+<link rel="stylesheet" href="estilo.css?v=7">
+<link rel="modulepreload" href="contenido.js?v=6">
+<link rel="modulepreload" href="js/escena.js?v=4">
 <link rel="modulepreload" href="js/flores.js">
 <link rel="modulepreload" href="js/vendor/three.module.min.js">
-<script type="module" src="js/pagina.js?v=6"></script>
+<script type="module" src="js/pagina.js?v=7"></script>
 </head>
 <body class="cerrado">
 <div class="cielo" aria-hidden="true"><i data-c="ramo"></i><i data-c="canciones"></i><i data-c="nosotros"></i><i data-c="carta"><canvas id="estrellas"></canvas></i><i data-c="cupones"></i><i data-c="jardin"></i></div>
@@ -93,10 +93,11 @@
 
   <section id="jardin" class="jardin">
     <div class="jardin-texto"><h2>Planta tus flores</h2><p id="cuenta" role="status">Toca el pasto. Los girasoles te siguen a ti.</p></div>
-    <div class="lienzo" id="lienzo-jardin" role="button" tabindex="0" aria-label="Plantar una flor en el campo, frente a las montañas"></div>
+    <div class="lienzo" id="lienzo-jardin" role="button" tabindex="0" aria-label="Plantar una flor en el campo, entre cerros y araucarias"></div>
   </section>
 </main>
 
+<button class="atajo" id="atajo" type="button" aria-label="Ir a los cupones"><svg viewBox="0 0 40 26" width="40" height="26" aria-hidden="true"><path d="M4 1h32a3 3 0 0 1 3 3v5a4 4 0 0 0 0 8v5a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3v-5a4 4 0 0 0 0-8V4a3 3 0 0 1 3-3z" fill="#d11a33"/><path d="M13 4v18" stroke="#fffaf0" stroke-width="1.6" stroke-dasharray="2.6 2.6"/><path d="M26 19c-6-4-6-9-3-9.500 1.500 0 2.500 1 3 2 .5-1 1.500-2 3-2 3 .5 3 5.500-3 9.500z" fill="#fffaf0"/></svg>Cupones</button>
 <div class="mini" id="mini" hidden><img alt="" width="34" height="34"><span></span><button aria-label="Pausar"></button></div>
 </body>
 </html>

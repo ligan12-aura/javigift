@@ -187,6 +187,10 @@ h2{font-size:clamp(2.7rem,9vw,5.4rem);line-height:.98}
 .jardin .lienzo{cursor:pointer;touch-action:pan-y}
 @media(max-height:480px){.jardin{min-height:340px}.jardin-texto{top:max(5svh,env(safe-area-inset-top))}.jardin-texto h2{font-size:2.2rem}.jardin-texto p{margin-top:6px}}
 
+.atajo{position:fixed;z-index:9;right:0;bottom:calc(92px + env(safe-area-inset-bottom));display:grid;justify-items:center;gap:3px;padding:9px calc(10px + env(safe-area-inset-right)) 8px 12px;border-radius:16px 0 0 16px;background:var(--sol);color:#4a0a1c;font-weight:700;font-size:.88rem;line-height:1.2;box-shadow:0 8px 20px rgb(10 0 30/.35);touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:translate .5s var(--sale),visibility .5s}
+.atajo svg{rotate:-8deg;transition:rotate .3s var(--sale)}
+.atajo:active svg{rotate:8deg}
+.atajo.oculto,.cerrado .atajo{translate:110% 0;visibility:hidden}
 .mini{position:fixed;z-index:10;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));translate:-50% 0;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 10px;border-radius:99px;background:#3f0d40;box-shadow:0 10px 24px rgb(10 0 30/.45);font-weight:600;font-size:.95rem;white-space:nowrap;max-width:calc(100vw - 28px);transition:translate .5s var(--sale),visibility .5s}
 .mini[hidden]{display:flex;translate:-50% 160%;visibility:hidden}
 .mini span{overflow:hidden;text-overflow:ellipsis}
