@@ -1,6 +1,6 @@
 import { saludo, firma, canciones, fotos, carta, whatsapp, cupones as vales } from '../contenido.js?v=6';
-import { cupones } from './cupones.js?v=6';
-import { escena } from './escena.js?v=5';
+import { cupones } from './cupones.js?v=7';
+import { escena } from './escena.js?v=6';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -61,7 +61,7 @@ const ver = (sel, clase, margen) => { const o = new IntersectionObserver(es => e
 ver('.foto', 'abierta', '0px 0px -28% 0px'); ver('.papel', 'leida', '0px 0px -35% 0px');
 
 const secciones = $$('main>section'), capas = Object.fromEntries($$('.cielo i').map(i => [i.dataset.c, i])), meta = $('meta[name=theme-color]');
-const barra = { ramo: '#0d389b', canciones: '#3f0d40', nosotros: '#321256', carta: '#060a22', cupones: '#ffb01c', jardin: '#1f4fb4' };
+const barra = { ramo: '#c5dffb', canciones: '#ffc2d8', nosotros: '#e3d4fc', carta: '#c0abee', cupones: '#c7eed5', jardin: '#bddbfb' };
 let pedido = 0;
 function alDesplazar() {
   pedido = 0; const H = innerHeight; let actual = 'ramo';
@@ -80,13 +80,13 @@ addEventListener('resize', () => { alDesplazar(); if (cielo.width !== cielo.clie
 const cielo = $('#estrellas');
 function estrellas() {
   const g = cielo.getContext('2d'), w = cielo.width = cielo.clientWidth, h = cielo.height = cielo.clientHeight;
-  for (let i = 0; i < w * h / 3800; i++) { const m = Math.random(); g.globalAlpha = .25 + m * .75; g.fillStyle = m > .9 ? '#ffe2a0' : '#dfe8ff'; g.beginPath(); g.arc(Math.random() * w, Math.random() * h, .4 + m * m * 1.2, 0, 7); g.fill(); }
+  for (let i = 0; i < w * h / 3800; i++) { const m = Math.random(); g.globalAlpha = .25 + m * .75; g.fillStyle = '#fff'; const x = Math.random() * w, y = Math.random() * h, r = m > .86 ? 4 + Math.random() * 7 : 0; g.beginPath(); if (r) { g.moveTo(x, y - r); for (const [a, b] of [[r, 0], [0, r], [-r, 0], [0, -r]]) g.quadraticCurveTo(x, y, x + a, y + b); } else g.arc(x, y, .6 + m * 1.2, 0, 7); g.fill(); }
 }
 estrellas();
 
 /* ---------- canciones ---------- */
-const TOCA = '<svg class="i-toca" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#ffc72c"/><path d="M17.5 13.6v16.8a1.4 1.4 0 0 0 2.1 1.2l14-8.4a1.4 1.4 0 0 0 0-2.4l-14-8.4a1.4 1.4 0 0 0-2.1 1.2z" fill="#5a1030"/></svg>';
-const PAUSA = '<svg class="i-pausa" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff4dc"/><path d="M15 13h5v18h-5zM24 13h5v18h-5z" fill="#5a1030"/></svg>';
+const TOCA = '<svg class="i-toca" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff"/><path d="M17.5 13.6v16.8a1.4 1.4 0 0 0 2.1 1.2l14-8.4a1.4 1.4 0 0 0 0-2.4l-14-8.4a1.4 1.4 0 0 0-2.1 1.2z" fill="#7a2a5c"/></svg>';
+const PAUSA = '<svg class="i-pausa" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#ff9dbd"/><path d="M15 13h5v18h-5zM24 13h5v18h-5z" fill="#7a2a5c"/></svg>';
 const seccion = $('#canciones'), lista = $('#lista'), mini = $('#mini'), aviso = $('#aviso'), casete = $('#casete');
 let yt, listo = false, actual = -1, sonando = false, pendiente = -1, aLaVista = true, reloj = 0;
 canciones.forEach((c, i) => {
@@ -94,7 +94,7 @@ canciones.forEach((c, i) => {
   $('b', b).textContent = c.titulo; $('small', b).textContent = c.artista; $('em span', b).textContent = c.nota; b.setAttribute('aria-label', `Tocar ${c.titulo}, de ${c.artista}`);
   b.onclick = () => tocar(i); lista.append(el('li', {}, b));
 });
-const colores = { rosa: '#e0243c', girasol: '#ffc21a', tulipan: '#ff6a4d' };
+const colores = { rosa: '#ff8fb5', girasol: '#c9b0f7', tulipan: '#a5d2f8' };
 for (let i = 0; i < 16; i++) { const p = el('i'); p.style.cssText = `--x:${(i * 61) % 100}%;--t:${14 + (i * 7) % 16}px;--d:${11 + (i * 5) % 9}s;--r:${-(i * 3.7) % 18}s`; $('.petalos').append(p); }
 
 function cargarYT() {
@@ -158,7 +158,7 @@ async function inundar(alCubrir) {
     const T = ahora - t0; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     if (T > ENTRA && !avisado) { avisado = true; alCubrir().then(() => fin = performance.now() + 250); }
     const S = ahora - fin, fondo = T < ENTRA - 400 ? 0 : S > 0 ? 1 - c01(S / 300) : c01((T - ENTRA + 400) / 350);
-    if (fondo) { g.globalAlpha = fondo; g.fillStyle = '#7d0a20'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
+    if (fondo) { g.globalAlpha = fondo; g.fillStyle = '#ffc9dc'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
     let vivas = 0;
     for (const f of L) {
       const e = sale(c01((T - f.d * 640 - f.v * 130) / 820)); if (!e) { vivas++; continue; }

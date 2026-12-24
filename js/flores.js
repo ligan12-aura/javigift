@@ -53,7 +53,7 @@ function perfil(v, L, lean) {
 
 /* ---------- especies ---------- */
 function rosa(ligera) {
-  const m = new Malla(), R = rng(7), N = 32, verde = C('#3f7a35');
+  const m = new Malla(), R = rng(7), N = 32, verde = C('#86bf8d');
   for (let i = 0; i < N; i++) {
     const t = i / (N - 1), az = i * 2.39996 + R() * .25, H = mix(.40, .47, t) * (1 + (R() - .5) * .08);
     const lean0 = Math.pow(t, 1.25) * 1.32, W = mix(.17, .36, Math.pow(t, .7)), rb = .012 + .085 * t, fase = R() * TAU;
@@ -95,14 +95,14 @@ function tulipan() {
   }
   for (let i = 0; i < 6; i++) { // estambres
     const az = i * TAU / 6;
-    m.hoja(2, 2, (u, v) => [Math.cos(az) * .05 + u * .014, .05 + v * .3, Math.sin(az) * .05 + u * .014], (u, v) => ({ c: C(v > .6 ? '#2a1030' : '#d8c25a'), ao: .7 }), 0);
+    m.hoja(2, 2, (u, v) => [Math.cos(az) * .05 + u * .014, .05 + v * .3, Math.sin(az) * .05 + u * .014], (u, v) => ({ c: C(v > .6 ? '#a06a9a' : '#f7e6a6'), ao: .7 }), 0);
   }
   return m.geo();
 }
 
 function girasol(ligera) {
   const m = new Malla(), R = rng(11), Rd = .235;
-  const verde = C('#4f8233');
+  const verde = C('#8fc492');
   for (let capa = 0; capa < 3; capa++) for (let i = 0; i < 17; i++) {
     const az = (i + capa / 3 + (R() - .5) * .35) * TAU / 17, L = (.44 - capa * .025) * (1 + (R() - .5) * .16), W = .078 * (1 + (R() - .5) * .2);
     const caida = (R() - .5) * .22, giro = (R() - .5) * .7, ladeo = (R() - .5) * .12;
@@ -115,12 +115,12 @@ function girasol(ligera) {
     m.hoja(ligera ? 2 : 4, ligera ? 6 : 8, f, (u, v) => ({ m: clamp(v * 1.25), ao: mix(.5, 1, smooth(0, .5, v)) * (1 - capa * .13) }), capa * .25 + R() * .3);
   }
   const alto = r => .075 * (1 - Math.pow(r / Rd, 4)) - .035 * Math.exp(-r * r / .006);
-  m.hoja(24, 5, (u, v) => { const r = v * Rd * 1.03, a = u * Math.PI; return [Math.cos(a) * r, alto(Math.min(r, Rd)) - .012, -Math.sin(a) * r]; }, () => ({ c: C('#2a1207'), ao: .7 }), 0);
-  const N = ligera ? 210 : 330, c1 = C('#6d6a1e'), c2 = C('#2b1208'), c3 = C('#a4560f');
+  m.hoja(24, 5, (u, v) => { const r = v * Rd * 1.03, a = u * Math.PI; return [Math.cos(a) * r, alto(Math.min(r, Rd)) - .012, -Math.sin(a) * r]; }, () => ({ c: C('#8a5a4c'), ao: .7 }), 0);
+  const N = ligera ? 210 : 330, c1 = C('#b9a566'), c2 = C('#8a5748'), c3 = C('#d99a6a');
   for (let i = 0; i < N; i++) { // semillas en espiral áurea
     const q = Math.sqrt((i + .5) / N), r = q * Rd, a = i * 2.39996, s = (.0125 + .003 * q) * (ligera ? 1.25 : 1), h = mix(.014, .042, smooth(.55, 1, q));
     const cx = Math.cos(a) * r, cz = Math.sin(a) * r, cy = alto(r) - .012, col = (q < .42 ? c1.clone().lerp(c2, smooth(.15, .42, q)) : c2.clone().lerp(c3, smooth(.62, .95, q)));
-    const claro = col.clone().lerp(C(q > .6 ? '#f2a71b' : '#a89a3a'), .5);
+    const claro = col.clone().lerp(C(q > .6 ? '#ffd98a' : '#d9c98a'), .5);
     m.hoja(4, 1, (u, v, b) => { const g = u * Math.PI, k = s * (1 - v * .75); return [cx * (1 + v * .06) + Math.cos(g) * k, cy + v * h, cz * (1 + v * .06) - Math.sin(g) * k]; }, (u, v) => ({ c: v > .5 ? claro : col, ao: v > .5 ? 1 : .55 }), 0);
   }
   for (let i = 0; i < 16; i++) { // brácteas
@@ -133,7 +133,7 @@ function girasol(ligera) {
 }
 
 function nube() { // ramita blanca de relleno
-  const m = new Malla(), R = rng(5), tallo = C('#6f9a5c');
+  const m = new Malla(), R = rng(5), tallo = C('#a5cfa6');
   for (let i = 0; i < 20; i++) {
     const a = i * 2.4, r = .30 * Math.sqrt(i / 20), h = .3 + R() * .16 - r * .3, cx = Math.cos(a) * r, cz = Math.sin(a) * r, s = .034 + R() * .02;
     m.hoja(1, 2, (u, v) => [cx * v + u * .004, h * v, cz * v], () => ({ c: tallo, ao: .8 }), 0);
@@ -158,16 +158,16 @@ export const RADIO = { rosa: .44, tulipan: .34, girasol: .66, nube: .32 };
 /* ---------- materiales ---------- */
 export const luz = {
   tiempo: { value: 0 }, sol: { value: new THREE.Vector3(.38, .62, .72).normalize() },
-  colSol: { value: C('#fff0d2').multiplyScalar(1.15) }, cielo: { value: C('#a9c8ff').multiplyScalar(.62) }, suelo: { value: C('#b98f8a').multiplyScalar(.55) },
-  niebla: { value: C('#a9c6ef') }, nieblaD: { value: 0 }
+  colSol: { value: C('#fff1ea').multiplyScalar(1.02) }, cielo: { value: C('#e6deff').multiplyScalar(.64) }, suelo: { value: C('#ffc4da').multiplyScalar(.66) },
+  niebla: { value: C('#f3d6ee') }, nieblaD: { value: 0 }
 };
 const FRAG_LUZ = `
 uniform vec3 sol,colSol,cielo,suelo,niebla; uniform float nieblaD;
 vec3 iluminar(vec3 base, vec3 N, vec3 V, float ao, float trans){
   float d=dot(N,sol), w=clamp((d+.35)/1.35,0.,1.); w*=w*.35+.65;
   vec3 amb=mix(suelo,cielo,N.y*.5+.5);
-  vec3 b=pow(base,vec3(1.+(1.-ao)*.55));
-  vec3 c=b*(amb*mix(.35,1.,ao)+colSol*w*mix(.25,1.,ao));
+  vec3 b=pow(base,vec3(1.+(1.-ao)*.95));
+  vec3 c=b*(amb*mix(.66,1.,ao)+colSol*w*mix(.6,1.,ao));
   c+=b*colSol*trans*clamp(-d,0.,1.)*.75*ao;
   float f=pow(1.-clamp(dot(N,V),0.,1.),3.); c+=mix(b,vec3(1.),.12)*cielo*f*.4*ao;
   vec3 H=normalize(sol+V); c+=colSol*pow(max(dot(N,H),0.),26.)*.10*ao;
@@ -204,16 +204,16 @@ void main(){
   vec4 w=modelMatrix*vec4(c+n*iR.x,1.); vP=w.xyz; vN=mat3(modelMatrix)*n; vH=position.y; vec4 q=viewMatrix*w; vZ=-q.z; gl_Position=projectionMatrix*q;
 }`,
   fragmentShader: FRAG_LUZ + `varying vec3 vN,vP; varying float vZ,vH;
-void main(){ vec3 N=normalize(vN); gl_FragColor=vec4(salida(iluminar(mix(vec3(.035,.12,.03),vec3(.12,.27,.07),vH),N,normalize(cameraPosition-vP),.95,.2),vZ),1.); }`
+void main(){ vec3 N=normalize(vN); gl_FragColor=vec4(salida(iluminar(mix(vec3(.13,.34,.17),vec3(.33,.60,.34),vH),N,normalize(cameraPosition-vP),.95,.2),vZ),1.); }`
 });
 
 /* ---------- colores ---------- */
 export const TONOS = {
-  rosa: [['#5e0011', '#d3112c'], ['#7a0520', '#ee2f45'], ['#c41648', '#ff8497'], ['#4c000d', '#b80a22']],
-  tulipan: [['#ffc530', '#ff4a2b'], ['#ffd9b0', '#ff5f9c'], ['#f0c4ff', '#8e2cc8'], ['#fff0a0', '#fff6ea'], ['#ff8a1e', '#e2183a']],
-  girasol: [['#e87900', '#ffc311'], ['#d95f00', '#ffb000'], ['#ef8a00', '#ffd53a']],
+  rosa: [['#e0648f', '#ffaac6'], ['#ea86ab', '#ffcbdb'], ['#a67cdb', '#d8c0fa'], ['#d9568a', '#ff93b8']],
+  tulipan: [['#ffe6ee', '#ff96bb'], ['#eaf5ff', '#93c6f6'], ['#f3e8ff', '#b792ee'], ['#fff3d6', '#fffaf5'], ['#fff0f5', '#ffb9d0']],
+  girasol: [['#f3b05e', '#ffe08e'], ['#f2a566', '#ffd59c'], ['#f6bd72', '#ffeba8']],
   nube: [['#e8efff', '#ffffff']],
-  hoja: [['#1c4a1c', '#4f8f35'], ['#173f22', '#3f7f3a'], ['#2c5a1e', '#74a540']]
+  hoja: [['#5f9f74', '#a5d8a8'], ['#5a9a7c', '#98d0ab'], ['#74ae76', '#bfe4ae']]
 };
 
 /* ---------- jardín: grupo de flores instanciadas ---------- */
@@ -306,13 +306,13 @@ export function crearRamo() {
     J.hoja({ pos: d.clone().multiplyScalar(.75).setY(-.35 + R() * .3), dir: d, az: R() * TAU, largo: .95 + R() * .45, ancho: 1.1, tono: elige(TONOS.hoja) }); }
 
   // papel y cinta
-  const papel = (r0, r1, y0, y1, onda, desf) => { const m = new Malla(), c1 = C('#dfe9ff').multiplyScalar(1.25), c2 = C('#ffffff').multiplyScalar(1.45);
+  const papel = (r0, r1, y0, y1, onda, desf) => { const m = new Malla(), c1 = C('#ffe3ee').multiplyScalar(1.25), c2 = C('#ffffff').multiplyScalar(1.45);
     m.hoja(120, 8, (u, v) => { const a = u * Math.PI, frente = Math.sin(a) * .5 + .5, pl = Math.sin(a * 13 + desf) * .045 * (.3 + v) + Math.sin(a * 5 + desf) * .03 * v;
       const r = mix(r0, r1, Math.pow(v, .85)) * (1 + pl), yy = mix(y0, y1 - frente * onda + Math.abs(Math.sin(a * 4 + desf)) * .08, v); return [Math.cos(a) * r, yy, Math.sin(a) * r]; },
       (u, v) => ({ c: c1.clone().lerp(c2, .5 + .5 * Math.sin(u * Math.PI * 13 + desf)), ao: mix(.86, 1, v) })); return m.geo(); };
   const suelto = g => { const im = J.loteGeo(g, 1); im.count = 1; im.setMatrixAt(0, new THREE.Matrix4()); J.pintar(im, 0, ['#fff', '#fff'], 1, 0); };
   suelto(papel(.27, 1.42, -1.95, .3, 1.0, 0)); suelto(papel(.25, 1.22, -1.95, .05, .85, 1.7)); suelto(papel(.27, .62, -1.95, -2.72, 0, .6));
-  const cinta = new Malla(), rojo = C('#c2122b'), cl = C('#e83a4c'), tc = (u, v) => ({ c: rojo.clone().lerp(cl, .5 + .5 * Math.sin(v * 9)), ao: 1 });
+  const cinta = new Malla(), rojo = C('#ee7ba5'), cl = C('#ffb0cb'), tc = (u, v) => ({ c: rojo.clone().lerp(cl, .5 + .5 * Math.sin(v * 9)), ao: 1 });
   cinta.hoja(40, 2, (u, v) => { const a = u * Math.PI, r = .30 + .02 * Math.sin(v * Math.PI); return [Math.cos(a) * r, -2.05 + v * .2, Math.sin(a) * r]; }, tc);
   for (const s of [-1, 1]) {
     cinta.hoja(3, 24, (u, v) => { const a = v * TAU, k = .44; const g = 1 + u * .24, q = Math.sin(a * .5); return [s * (k * (1 - Math.cos(a)) * .5 * (1 + u * .1 * q) + .02), -1.95 + Math.sin(a) * .19 * g * (.6 + .4 * q) + .07 * (1 - Math.cos(a)), .36 + u * .06 * q - .08 * Math.sin(a)]; }, tc);
