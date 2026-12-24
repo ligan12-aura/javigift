@@ -129,8 +129,8 @@ h2{font-size:clamp(2.7rem,9vw,5.4rem);line-height:.98}
 .vivo .foto:not(.abierta) figcaption{opacity:0}
 .vivo .foto:not(.abierta) .flor{transform:scale(0) rotate(-150deg)}
 .vasta{position:relative;margin-inline:calc(50% - 50vw);width:100vw;z-index:1;height:min(100svh,76vw);min-height:460px;overflow:clip;-webkit-mask:linear-gradient(transparent,#000 22%,#000 76%,transparent);mask:linear-gradient(transparent,#000 22%,#000 76%,transparent)}
-.vasta img{position:absolute;inset:-9% 0;width:100%;height:118%;max-width:none;object-fit:cover;object-position:42% 50%;transform:translateY(var(--par,0))}
-.vasta::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgb(16 16 60/.62) 45%)}
+.vasta img{position:absolute;inset:-9% 0;width:100%;height:118%;max-width:none;object-fit:cover;object-position:50% 72%;transform:translateY(var(--par,0))}
+.vasta::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgb(16 16 60/.42) 45%)}
 .vasta figcaption{z-index:1;position:absolute;inset:auto var(--margen) 25%;font:400 clamp(2rem,7vw,4.6rem)/1.04 Caprasimo,serif;text-wrap:balance;max-width:15ch;text-shadow:0 2px 22px rgb(8 20 20/.75)}
 @media(min-width:900px){
   .foto:nth-of-type(3n+1){margin-left:7%}.foto:nth-of-type(4n+2){margin-right:9%}
@@ -140,7 +140,7 @@ h2{font-size:clamp(2.7rem,9vw,5.4rem);line-height:.98}
 /* carta */
 .carta{overflow:clip;padding:clamp(110px,18svh,180px) var(--margen);display:grid;place-items:center}
 .papel{position:relative;max-width:660px;width:100%;padding:clamp(38px,8vw,72px) clamp(26px,7vw,68px) clamp(84px,14vw,110px);background:#e6eefc;color:var(--tinta);border-radius:3px;font:400 clamp(1.24rem,4.6vw,1.5rem)/1.62 var(--mano);box-shadow:0 40px 60px rgb(0 0 20/.5);background-image:linear-gradient(transparent 33.2%,rgb(20 42 99/.09) 33.3%,rgb(255 255 255/.6) 33.5%,transparent 34.4%,transparent 66.5%,rgb(20 42 99/.09) 66.6%,rgb(255 255 255/.6) 66.8%,transparent 67.7%)}
-.papel p{margin-bottom:1em}.papel p:first-child{font-size:1.5em;line-height:1.2}.papel .amo{font-size:1.75em;color:#b30f28;margin:0}
+.papel p{margin-bottom:1em}.papel p:first-child{font-size:1.5em;line-height:1.2}.papel .amo{font-size:1.6em;line-height:1.2;color:#b30f28;margin:0 0 .5em}.papel .firma{font-size:1.5em;margin:0}
 .papel .w{transition:opacity .5s ease-out,filter .5s ease-out;transition-delay:calc(var(--i)*32ms)}
 .vivo .papel:not(.leida) .w{opacity:0;filter:blur(5px)}
 .papel img{position:absolute;width:clamp(96px,26vw,150px)}

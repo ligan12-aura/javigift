@@ -1,4 +1,4 @@
-import { nombre, firma, canciones, fotos, carta } from '../contenido.js';
+import { saludo, firma, canciones, fotos, carta } from '../contenido.js?v=3';
 import { escena } from './escena.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -39,8 +39,8 @@ new ResizeObserver(trazar).observe(vid);
 {
   let n = 0; const papel = $('#papel');
   const linea = (t, c = '') => { const p = el('p', { className: c }); t.split(' ').forEach((w, i) => { const s = el('span', { className: 'w', textContent: w }); s.style.setProperty('--i', n++); p.append(i ? ' ' : '', s); }); return p; };
-  papel.append(linea(nombre + ':'), ...carta.map((t, i) => linea(t, i === carta.length - 1 ? 'amo' : '')));
-  if (firma) papel.append(linea(firma));
+  papel.append(linea(saludo), ...carta.map((t, i) => linea(t, i === carta.length - 1 ? 'amo' : '')));
+  if (firma) papel.append(linea(firma, 'firma'));
   for (const f of ['tulipan-3', 'rosa-1', 'girasol-1']) papel.append(el('img', { src: `assets/flores/${f}.webp`, alt: '', loading: 'lazy', width: 512, height: 512 }));
 }
 

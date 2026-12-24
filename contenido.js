@@ -1,6 +1,6 @@
 // ✏️ Todo lo que se lee en la página se edita aquí.
-export const nombre = 'Javi';
-export const firma = 'Benji';            // escribe tu nombre entre las comillas y aparecerá al final de la carta
+export const saludo = 'Para mi Javi:'; // como empieza la carta
+export const firma = 'Benji';
 
 export const canciones = [
   { flor: 'rosa',    img: 'rosa-1',    titulo: 'Un amor violento',            artista: 'Los Tres',        video: 'q_NTTy02Og8', nota: 'Una rosa, para cantarla fuerte aunque desafinemos.' },
@@ -14,20 +14,19 @@ export const fotos = [
   { src: 'mate',     w: 1100, h: 1467, flor: 'rosa-1',    texto: 'Mate, sol y tu hombro. No pido más. Hay que volver ahí!' },
   { src: 'cumbre',   w: 1100, h: 1408, flor: 'tulipan-1', texto: 'Mi partner de aventuras, te amooo!' },
   { src: 'laguna',   w: 1100, h: 1467, flor: 'girasol-2', texto: 'Mi vista favorita sale a la izquierda.' },
-  { src: 'montana',  w: 1900, h: 1240, grande: true,      texto: 'Contigo, hasta donde alcance la vista.' },
+  { src: 'lago',     w: 1900, h: 2533, grande: true,      texto: 'Contigo, hasta donde alcance la vista.' },
+  { src: 'bandera',  w: 1100, h: 1466, flor: 'girasol-1', texto: 'Viva mi Javi, la más linda del mundo!' },
   { src: 'pizza',    w: 1100, h: 1467, flor: 'rosa-2',    texto: 'Mi cita perfecta.' },
   { src: 'madera',   w: 1100, h: 733,  flor: 'tulipan-3', texto: 'Alegras todos mis días.' },
   { src: 'ventana',  w: 1100, h: 1467, flor: 'girasol-1', texto: 'Un día cualquiera. Contigo ninguno lo es.' },
   { src: 'auto',     w: 1100, h: 825,  flor: 'rosa-3',    texto: 'Eres mi sueño cumplido.' },
   { src: 'cena',     w: 1100, h: 825,  flor: 'tulipan-2', texto: 'Cuando cumplimos dos años!! Y ahora falta muy poco para cumplir 3!' },
   { src: 'medallas', w: 1100, h: 1467, flor: 'girasol-2', texto: 'Primer lugar: tú.' },
-  { src: 'titulo',   w: 1100, h: 1467, flor: 'rosa-1',    texto: 'Mi psicóloga favorita, con título y todo.' }
+  { src: 'titulo-2', w: 1100, h: 1467, flor: 'rosa-1',    texto: 'Mi psicóloga favorita, con título y todo.' }
 ];
 
 export const carta = [
-  'Quería regalarte flores que no se marchitaran, así que te las planté aquí.',
-  'Girasoles, porque contigo siempre sé hacia dónde mirar. Rosas, porque hay cosas que solo se dicen en rojo. Tulipanes, porque llegan después del invierno, y tú también.',
-  'Gracias por las cumbres y los mates, por las pizzas y los viajes de vuelta. Por el día en que te vi con tu título en las manos y el orgullo no me cabía en el pecho.',
-  'Este jardín va a estar aquí cada vez que quieras volver. Yo también.',
-  'Te amo.'
+  'Feliz navidad ratiii, ya está terminando el año, sin duda fue un año espectacular junto a la mejor partner que puedo tener, eres mi mejor regalo, gracias a Dios por tu vida, gracias por siempre estar ahí para mí, por acompañarme a todos lados, por darme tu amor, por hacerme sentir especial, por confiar en mí, por todo ratii. Eres muy especial, este año te titulaste, fue tu primer año trabajando, me alegra mucho y me pone muy orgulloso escucharte cuando me cuentas lo del trabajo, sin duda Dios te va a usar para bendecir a muchas personas, sobre todo a los niños, Él puso en ti una gracia especial para llegar a esos niños que más necesitan de Jesús, que Dios te re bendiga rati, a ti, a tu familia, tus sueños, anhelos y a nuestra hermosa relación, serás la mejor mami del mundo :). Feliz navidad mi amor.',
+  'Este jardín va a estar aquí cada vez que quieras volver.',
+  'Te amo con todo mi corazón!'
 ];
