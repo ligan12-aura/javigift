@@ -1,4 +1,5 @@
-import { saludo, firma, canciones, fotos, carta } from '../contenido.js?v=3';
+import { saludo, firma, canciones, fotos, carta, whatsapp, cupones as vales } from '../contenido.js?v=5';
+import { cupones } from './cupones.js?v=5';
 import { escena } from './escena.js?v=4';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -44,12 +45,14 @@ new ResizeObserver(trazar).observe(vid);
   for (const f of ['tulipan-3', 'rosa-1', 'girasol-1']) papel.append(el('img', { src: `assets/flores/${f}.webp`, alt: '', loading: 'lazy', width: 512, height: 512 }));
 }
 
+cupones($('#cuponera'), vales, whatsapp);
+
 /* ---------- apariciones y cielo ---------- */
 const ver = (sel, clase, margen) => { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add(clase); o.unobserve(e.target); } }), { rootMargin: margen }); $$(sel).forEach(e => o.observe(e)); };
 ver('.foto', 'abierta', '0px 0px -28% 0px'); ver('.papel', 'leida', '0px 0px -35% 0px');
 
 const secciones = $$('main>section'), capas = Object.fromEntries($$('.cielo i').map(i => [i.dataset.c, i])), meta = $('meta[name=theme-color]');
-const barra = { ramo: '#0d389b', canciones: '#3f0d40', nosotros: '#321256', carta: '#060a22', jardin: '#1f4fb4' };
+const barra = { ramo: '#0d389b', canciones: '#3f0d40', nosotros: '#321256', carta: '#060a22', cupones: '#ffb01c', jardin: '#1f4fb4' };
 let pedido = 0;
 function alDesplazar() {
   pedido = 0; const H = innerHeight; let actual = 'ramo';

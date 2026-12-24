@@ -8,15 +8,15 @@
 <title>Para Javi</title>
 <link rel="icon" href="assets/flores/girasol-1.webp" type="image/webp">
 <link rel="preload" href="assets/fuentes/caprasimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=5">
 <link rel="modulepreload" href="contenido.js">
 <link rel="modulepreload" href="js/escena.js">
 <link rel="modulepreload" href="js/flores.js">
 <link rel="modulepreload" href="js/vendor/three.module.min.js">
-<script type="module" src="js/pagina.js?v=4"></script>
+<script type="module" src="js/pagina.js?v=5"></script>
 </head>
 <body class="cerrado">
-<div class="cielo" aria-hidden="true"><i data-c="ramo"></i><i data-c="canciones"></i><i data-c="nosotros"></i><i data-c="carta"><canvas id="estrellas"></canvas></i><i data-c="jardin"></i></div>
+<div class="cielo" aria-hidden="true"><i data-c="ramo"></i><i data-c="canciones"></i><i data-c="nosotros"></i><i data-c="carta"><canvas id="estrellas"></canvas></i><i data-c="cupones"></i><i data-c="jardin"></i></div>
 
 <div class="sobre-escena" id="intro">
   <button class="sobre" id="sobre" aria-label="Abrir el sobre para Javi">
@@ -83,6 +83,12 @@
 
   <section id="carta" class="carta">
     <article class="papel" id="papel"></article>
+  </section>
+
+  <section id="cupones" class="cupones">
+    <h2>Cupones para ti</h2>
+    <p>Ráspalos con el dedo. Cuando quieras usar uno, cóbralo y me avisas por WhatsApp.</p>
+    <ul id="cuponera"></ul>
   </section>
 
   <section id="jardin" class="jardin">

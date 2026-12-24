@@ -30,3 +30,18 @@ export const carta = [
   'Este jardín va a estar aquí cada vez que quieras volver.',
   'Te amo con todo mi corazón!'
 ];
+
+// Tu número con código de país y sin signos, por ejemplo '56912345678'.
+// OJO: el repositorio es público, así que cualquiera podría verlo. Si lo dejas vacío,
+// WhatsApp se abre con el mensaje listo y Javi elige tu chat.
+export const whatsapp = '';
+
+export const cupones = [
+  { id: 'cine',      dibujo: 'cine',      titulo: 'Ir al cine',            texto: 'Tú eliges la película, yo pongo las cabritas.' },
+  { id: 'parque',    dibujo: 'parque',    titulo: 'Cita en el parque',     texto: 'Con toda la tarde para nosotros.' },
+  { id: 'helado',    dibujo: 'helado',    titulo: 'Un helado',             texto: 'Del sabor que quieras. Doble, obvio.' },
+  { id: 'sushi',     dibujo: 'sushi',     titulo: 'Sushi',                 texto: 'Todos los rolls que te quepan.' },
+  { id: 'burger',    dibujo: 'burger',    titulo: 'Burger',                texto: 'Con papas, y sin compartir si no quieres.' },
+  { id: 'templo',    dibujo: 'templo',    titulo: 'Ir a tocar al templo',  texto: 'Tú y yo, haciendo música para Dios.' },
+  { id: 'regaloneo', dibujo: 'regaloneo', titulo: 'Regaloneo',             texto: 'Mantita, abrazos y cero apuro.', mensaje: 'Mi amor, quiero cobrar mi cupón: *Regaloneo* ¿Cuándo vienes?' }
+];
