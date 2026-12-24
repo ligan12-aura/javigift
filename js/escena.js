@@ -56,10 +56,18 @@ export function escena({ ramo, campo, quieto, cuenta }) {
       fragmentShader: 'varying float v,z,s;uniform vec3 niebla;uniform float nieblaD;void main(){vec3 c=mix(vec3(.09,.20,.05),mix(vec3(.17,.36,.07),vec3(.36,.46,.10),s),v);c=mix(c,niebla,1.-exp(-max(0.,z-6.)*nieblaD));gl_FragColor=vec4(pow(c,vec3(1./2.2)),1.);}' }), n);
     const o = new THREE.Object3D(); for (let i = 0; i < n; i++) { const z = 3.2 - Math.pow(R(), .8) * 11, x = (R() - .5) * (9 + (3.2 - z) * 1.6); o.position.set(x, suelo(x, z) - .03, z); o.rotation.y = R() * 6.3; o.scale.set(1 + R(), .22 + R() * .34, 1); o.updateMatrix(); pasto.setMatrixAt(i, o.matrix); }
     pasto.frustumCulled = false; E2.add(pasto);
-    // cumbres al fondo, siluetas inspiradas en la foto de la montaña
-    const cumbres = (pts, z, y0, esc, col) => { const s = new THREE.Shape(); s.moveTo(-26, -4); pts.forEach(([x, y]) => s.lineTo(x * esc, y * esc)); s.lineTo(26, -4); const m = new THREE.Mesh(new THREE.ShapeGeometry(s), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).convertLinearToSRGB(), toneMapped: false })); m.position.set(0, y0, z); E2.add(m); };
-    cumbres([[-26, .6], [-15, 1], [-9, 1.7], [-7.4, 1.5], [-6.6, 2.4], [-6.1, 2.3], [-5.6, 3], [-5.1, 2.2], [-4.2, 2.6], [-3.4, 2.2], [-2.5, 3.1], [-2.1, 4.7], [-1.5, 4.9], [-1.1, 5.4], [-.6, 5.5], [-.1, 4.7], [.7, 4.4], [1.1, 3.3], [1.9, 3.7], [2.4, 4.5], [3, 4.4], [3.4, 4.9], [4, 4.6], [4.7, 3.9], [6, 3.4], [8, 2.4], [12, 1.5], [26, .8]], -26, .3, 1.02, '#7f97cf');
-    cumbres([[-26, 1.4], [-12, 1.3], [-8, 1.8], [-4, 1.2], [0, 1.6], [4, 1.1], [8, 1.7], [13, 1.2], [26, 1.6]], -20, .3, 1, '#5c7fae');
+    // cerros, lago y araucarias, como en las fotos del paseo
+    const capa = (forma, z, col) => { const m = new THREE.Mesh(new THREE.ShapeGeometry(forma), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).convertLinearToSRGB(), toneMapped: false })); m.position.z = z; E2.add(m); };
+    const cerro = (alto, z, col, onda) => { const f = new THREE.Shape(); f.moveTo(-32, -4); for (let x = -32; x <= 32; x += .4) f.lineTo(x, onda(x) + (Math.sin(x * 5.3) + Math.sin(x * 8.9 + 1)) * alto); f.lineTo(32, -4); capa(f, z, col); };
+    cerro(.008, -30, '#8fabdb', x => 4.5 + 1.3 * Math.sin(x * .24 + .6) + .45 * Math.sin(x * .55 + 2));
+    cerro(.016, -28, '#6a8fbd', x => 3.4 + .9 * Math.sin(x * .31 + 3.4) + .3 * Math.sin(x * .8));
+    cerro(.03, -26, '#4d7c84', x => 2.35 + .5 * Math.sin(x * .27 + 1.2) + .22 * Math.sin(x * .9 + 1));
+    const agua = new THREE.Shape(); agua.moveTo(-32, -4); agua.lineTo(-32, 1.95); agua.lineTo(32, 1.95); agua.lineTo(32, -4); capa(agua, -24, '#3f7fd0');
+    cerro(.035, -22, '#4b8059', x => 1.05 + .5 * Math.sin(x * .33 + 4.2) + .16 * Math.sin(x * 1.1));
+    const araucarias = [0, 1, 2].map(k => dibujarAraucaria(40 + k * 17));
+    [[-2.5, -9.5, 4.3, 0], [2.75, -12, 4.0, 1], [.75, -16, 2.6, 2], [-6.6, -12.5, 3.9, 2], [6.9, -9.5, 4.4, 0], [10.4, -14, 3.6, 2], [-10.6, -10.5, 4.5, 1], [-4.6, -16, 2.6, 0], [14.5, -12, 4.3, 1], [-15, -14, 3.9, 0]].forEach(([x, z, alto, k], i) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(alto * .9, alto), new THREE.MeshBasicMaterial({ map: araucarias[k], transparent: true, alphaTest: .08, depthWrite: false, toneMapped: false }));
+      m.position.set(x, suelo(x, z) + alto / 2 - .15, z); if (i % 2) m.rotation.y = Math.PI, m.material.side = THREE.DoubleSide; E2.add(m); });
     // plantación inicial
     const pone = []; for (let i = 0; i < 420; i++) { const z = 1.5 - Math.pow(R(), .75) * 9.5, x = (R() - .5) * (3.4 + (4 - z) * 1.15); if (pone.some(q => Math.hypot(q[0] - x, q[1] - z) < .44 + Math.max(0, -z) * .035) || pone.length > (innerWidth < 700 ? 90 : 125)) continue; pone.push([x, z]); }
     pone.forEach(([x, z], i) => plantar(['girasol', 'tulipan', 'rosa', 'tulipan', 'rosa'][i % 5], x, z, { demora: R() * 1.6 + (1.5 - z) * .12 }));
@@ -100,4 +108,23 @@ export function escena({ ramo, campo, quieto, cuenta }) {
   const v = new THREE.Vector3(); addEventListener('visibilitychange', pedir);
   setTimeout(() => { J = crearRamo(); E1.add(J.grupo); activo = ramo; ramo.append(lienzo); medir(); J.actualizar(0); render.compile(E1, camR); render.render(E1, camR); io.observe(ramo); io.observe(campo); listaOk(); setTimeout(armarCampo, 3500); pedir(); }, 60);
   return { lista, florecer() { abre = T || .001; } };
+}
+
+// Araucaria pintada: tronco alto y copa de paraguas con ramas que suben en la punta
+function dibujarAraucaria(semilla) {
+  const R = rng(semilla), W = 460, H = 512, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.lineCap = 'round';
+  const cx = W / 2, tr = g.createLinearGradient(cx - 9, 0, cx + 9, 0); tr.addColorStop(0, '#8a7466'); tr.addColorStop(1, '#4a3d3c'); g.fillStyle = tr;
+  g.beginPath(); g.moveTo(cx - 11, H); g.quadraticCurveTo(cx - 5, 300, cx - 3, 84); g.lineTo(cx + 3, 84); g.quadraticCurveTo(cx + 5, 300, cx + 11, H); g.fill();
+  const verdes = ['#12322a', '#1b4633', '#28593a', '#3b7443', '#5c9150'], ramas = [], P = 6;
+  for (let k = 0; k < P; k++) { const v = k / (P - 1), y = 196 - v * 116, L = [168, 212, 218, 196, 152, 92][k], n = 11 - (k > 3 ? 3 : 0); // pisos separados, copa plana
+    for (let i = 0; i < n; i++) { const q = Math.sin((-1 + 2 * i / (n - 1)) * 1.45) + (R() - .5) * .16; ramas.push({ y: y + (R() - .5) * 8, x: q * L * (.9 + R() * .16), cae: 26 * (1 - v * .7) * Math.abs(q), sube: 12 + R() * 14 + 26 * v * (1 - Math.abs(q) * .5), luz: Math.min(4, Math.max(0, Math.round(v * 2.4 - q * .7 + R() * 1.5))) }); } }
+  ramas.sort((a, b) => a.luz - b.luz);
+  for (const r of ramas) {
+    const px = cx + r.x * .62, py = r.y + r.cae, x = cx + r.x, y = r.y - r.sube; g.strokeStyle = '#3a3230'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(cx, r.y + 6); g.quadraticCurveTo(px, py, x, y); g.stroke();
+    g.strokeStyle = verdes[r.luz]; g.lineWidth = 2.2;
+    for (let t = .34; t <= 1.001; t += .03) { // penacho espinudo, más denso hacia la punta
+      const u = 1 - t, a = u * u * cx + 2 * u * t * px + t * t * x, b = u * u * r.y + 2 * u * t * py + t * t * y, s = 5 + 5 * t;
+      g.beginPath(); for (const w of [-2.5, -1.9, -1.25, -.6]) { const d = w + (R() - .5) * .5; g.moveTo(a, b); g.lineTo(a + Math.cos(d) * s, b + Math.sin(d) * s); } g.moveTo(a, b); g.lineTo(a + (R() - .5) * s, b + s * .5); g.stroke(); }
+  }
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
 }

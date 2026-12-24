@@ -1,5 +1,5 @@
 import { saludo, firma, canciones, fotos, carta } from '../contenido.js?v=3';
-import { escena } from './escena.js';
+import { escena } from './escena.js?v=4';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
