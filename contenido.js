@@ -10,16 +10,16 @@ export const canciones = [
 
 // w/h: tamaño de la imagen. flor: la que se abre en su esquina.
 export const fotos = [
-  { src: 'ramo',     w: 1100, h: 1467, flor: 'girasol-1', texto: 'Girasoles y rosas rojas. De ese ramo salió la idea de este.' },
-  { src: 'mate',     w: 1100, h: 1467, flor: 'rosa-1',    texto: 'Mate, sol y tu hombro. No pido más.' },
-  { src: 'cumbre',   w: 1100, h: 1408, flor: 'tulipan-1', texto: 'El mundo entero abajo, y lo mejor estaba en la misma roca.' },
+  { src: 'ramo',     w: 1100, h: 1467, flor: 'girasol-1', texto: 'Girasoles y rosas rojas. De ese ramo salió la idea de este. Tú eres mi flor más linda.' },
+  { src: 'mate',     w: 1100, h: 1467, flor: 'rosa-1',    texto: 'Mate, sol y tu hombro. No pido más. Hay que volver ahí!' },
+  { src: 'cumbre',   w: 1100, h: 1408, flor: 'tulipan-1', texto: 'Mi partner de aventuras, te amooo!' },
   { src: 'laguna',   w: 1100, h: 1467, flor: 'girasol-2', texto: 'Mi vista favorita sale a la izquierda.' },
   { src: 'montana',  w: 1900, h: 1240, grande: true,      texto: 'Contigo, hasta donde alcance la vista.' },
-  { src: 'pizza',    w: 1100, h: 1467, flor: 'rosa-2',    texto: 'Pizza, luces y tú al otro lado de la mesa.' },
-  { src: 'madera',   w: 1100, h: 733,  flor: 'tulipan-3', texto: 'Abrigados hasta el cuello, y aun así prefiero el abrazo.' },
+  { src: 'pizza',    w: 1100, h: 1467, flor: 'rosa-2',    texto: 'Mi cita perfecta.' },
+  { src: 'madera',   w: 1100, h: 733,  flor: 'tulipan-3', texto: 'Alegras todos mis días.' },
   { src: 'ventana',  w: 1100, h: 1467, flor: 'girasol-1', texto: 'Un día cualquiera. Contigo ninguno lo es.' },
-  { src: 'auto',     w: 1100, h: 825,  flor: 'rosa-3',    texto: 'El viaje se hace corto cuando te apoyas en mí.' },
-  { src: 'cena',     w: 1100, h: 825,  flor: 'tulipan-2', texto: 'Esa noche también había flores en la mesa.' },
+  { src: 'auto',     w: 1100, h: 825,  flor: 'rosa-3',    texto: 'Eres mi sueño cumplido.' },
+  { src: 'cena',     w: 1100, h: 825,  flor: 'tulipan-2', texto: 'Cuando cumplimos dos años!! Y ahora falta muy poco para cumplir 3!' },
   { src: 'medallas', w: 1100, h: 1467, flor: 'girasol-2', texto: 'Primer lugar: tú.' },
   { src: 'titulo',   w: 1100, h: 1467, flor: 'rosa-1',    texto: 'Mi psicóloga favorita, con título y todo.' }
 ];
