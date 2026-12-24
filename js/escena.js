@@ -71,7 +71,7 @@ export function escena({ ramo, campo, quieto, cuenta }) {
     // plantación inicial
     const pone = []; for (let i = 0; i < 420; i++) { const z = 1.5 - Math.pow(R(), .75) * 9.5, x = (R() - .5) * (3.4 + (4 - z) * 1.15); if (pone.some(q => Math.hypot(q[0] - x, q[1] - z) < .44 + Math.max(0, -z) * .035) || pone.length > (innerWidth < 700 ? 90 : 125)) continue; pone.push([x, z]); }
     pone.forEach(([x, z], i) => plantar(['girasol', 'tulipan', 'rosa', 'tulipan', 'rosa'][i % 5], x, z, { demora: R() * 1.6 + (1.5 - z) * .12 }));
-    guardadas.slice(-60).forEach(([t, x, z]) => { if (TONOS[t] && isFinite(x) && isFinite(z)) { plantar(t, x, z, { demora: 1.5 + R() }); plantadas++; } }); if (plantadas) cuenta.textContent = `Tus ${plantadas === 1 ? 'flor sigue' : plantadas + ' flores siguen'} aquí. Toca el pasto y planta más.`.replace('Tus flor', 'Tu flor');
+    guardadas.slice(K.flores.length - K.cupo).forEach(([t, x, z]) => { if (TONOS[t] && isFinite(x) && isFinite(z)) { plantar(t, x, z, { demora: 1.5 + R() }); plantadas++; } }); if (plantadas) cuenta.textContent = `Tus ${plantadas === 1 ? 'flor sigue' : plantadas + ' flores siguen'} aquí. Toca el pasto y planta más.`.replace('Tus flor', 'Tu flor');
   }
 
   function medir() {

@@ -51,10 +51,10 @@ export function cupones(caja, lista, whatsapp) {
       polvo += d; if (polvo > 14) { polvo = 0; viruta(x, y); } previo = { x, y }; if (tocadas.size > NX * NY * .52) { previo = null; abrir(); }
     }
     const punto = e => { const r = capa.getBoundingClientRect(); raspar((e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height); };
-    let activo = false;
-    capa.addEventListener('pointerdown', e => { if (!W) return; activo = tocado = true; previo = null; capa.setPointerCapture(e.pointerId); punto(e); });
-    capa.addEventListener('pointermove', e => { if (!activo || datos[c.id]?.r) return; const l = e.getCoalescedEvents?.() || []; (l.length ? l : [e]).forEach(q => { if (!datos[c.id]?.r) punto(q); }); });
-    for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) capa.addEventListener(n, () => { activo = false; previo = null; });
+    let activo = false, inicio = null; // con el dedo se raspa de lado; hacia arriba o abajo, la página se desplaza
+    capa.addEventListener('pointerdown', e => { if (!W) return; previo = null; if (e.pointerType === 'touch') { if (e.isPrimary) inicio = e; return; } activo = tocado = true; capa.setPointerCapture(e.pointerId); punto(e); });
+    capa.addEventListener('pointermove', e => { if (inicio?.pointerId === e.pointerId && Math.abs(e.clientX - inicio.clientX) > 6) { activo = tocado = true; punto(inicio); inicio = null; } if (!activo || datos[c.id]?.r) return; const l = e.getCoalescedEvents?.() || []; (l.length ? l : [e]).forEach(q => { if (!datos[c.id]?.r) punto(q); }); });
+    for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) capa.addEventListener(n, () => { activo = false; previo = inicio = null; });
     capa.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); setTimeout(() => a.focus(), 560); } });
   });
 }

@@ -1,6 +1,6 @@
 import { saludo, firma, canciones, fotos, carta, whatsapp, cupones as vales } from '../contenido.js?v=6';
-import { cupones } from './cupones.js?v=5';
-import { escena } from './escena.js?v=4';
+import { cupones } from './cupones.js?v=6';
+import { escena } from './escena.js?v=5';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -55,7 +55,6 @@ async function irACupones() {
   const entra = funde(0, 1); if (entra) await espera(220); sale?.cancel(); entra?.cancel();
 }
 atajo.onclick = irACupones;
-new IntersectionObserver(([e]) => atajo.classList.toggle('oculto', e.isIntersecting), { rootMargin: '-25% 0px' }).observe($('#cupones'));
 
 /* ---------- apariciones y cielo ---------- */
 const ver = (sel, clase, margen) => { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add(clase); o.unobserve(e.target); } }), { rootMargin: margen }); $$(sel).forEach(e => o.observe(e)); };
@@ -70,6 +69,7 @@ function alDesplazar() {
     const t = s.getBoundingClientRect().top; if (t < H * .5) actual = s.id;
     if (i) capas[s.id].style.opacity = Math.min(1, Math.max(0, (H * .92 - t) / (H * .62))); // cada cielo tapa al anterior
   });
+  atajo.classList.toggle('oculto', actual !== 'ramo' && actual !== 'jardin'); // en medio taparía las canciones y la carta
   if (meta.content !== barra[actual]) meta.content = barra[actual];
   const r = vid.getBoundingClientRect(), k = quieto ? 1 : Math.min(1, Math.max(0, (H * .74 - r.top) / r.height)); vid.style.setProperty('--resta', 1 - k);
   const v = $('.vasta'), q = v.getBoundingClientRect(); if (!quieto && q.bottom > 0 && q.top < H) $('img', v).style.setProperty('--par', ((q.top + q.height / 2 - H / 2) / H * -7).toFixed(2) + '%');
