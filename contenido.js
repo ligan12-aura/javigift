@@ -34,7 +34,7 @@ export const carta = [
 // Tu número con código de país y sin signos, por ejemplo '56912345678'.
 // OJO: el repositorio es público, así que cualquiera podría verlo. Si lo dejas vacío,
 // WhatsApp se abre con el mensaje listo y Javi elige tu chat.
-export const whatsapp = '';
+export const whatsapp = '56961911913';
 
 export const cupones = [
   { id: 'cine',      dibujo: 'cine',      titulo: 'Ir al cine',            texto: 'Tú eliges la película, yo pongo las cabritas.' },

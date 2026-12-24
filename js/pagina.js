@@ -1,4 +1,4 @@
-import { saludo, firma, canciones, fotos, carta, whatsapp, cupones as vales } from '../contenido.js?v=5';
+import { saludo, firma, canciones, fotos, carta, whatsapp, cupones as vales } from '../contenido.js?v=6';
 import { cupones } from './cupones.js?v=5';
 import { escena } from './escena.js?v=4';
 
